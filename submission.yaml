@@ -1,11 +1,11 @@
-# Official PLE submission configuration (R32 Frontier Synthesis Harness)
+# Official PLE submission configuration (Reliability-First Dual-Role Harness)
 # Architecture:
 #   - Time-first loop (honors 6h official limit; high safety turn fuse)
 #   - Clean ACI toolset (exec, read_file, write_file, edit_file, find_files, grep_files, render_page, direct MCP <= 25)
 #   - Parallel read-only tool execution (<= 4 concurrent, honoring 8 in-flight limit)
-#   - 2-Stage Context Engineering: Tool-Result Clearing + LLM-Summarized Compaction (Anthropic / OpenHands / Codex)
-#   - Clean-Slate Independent Evaluator + ZIP Member-Regression & Excel Formula-Error Protection
-#   - Model-agnostic: Gemini 3.8 Flash / Gemini 4 Neon/Carbon/Argon / Claude Opus 5.5 / local OpenAI-compatible
+#   - 2-Stage Context Engineering: Tool-Result Clearing + LLM-Summarized Compaction
+#   - Clean-Slate Independent Auditor + ZIP Member-Regression & Excel Formula-Error Protection
+#   - Model-agnostic: Gemini 4 Neon/Carbon/Argon, Claude Opus 5.5, or OpenAI-compatible endpoints
 
 name: ple-agent-harness-r32
 model_api: google-cloud/gemini-4-neon
@@ -17,7 +17,7 @@ install: >-
 serve: /opt/harness/venv/bin/python {src}/serve.py
 
 env:
-  HARNESS_VERSION: "r32-frontier-v2.3"
+  HARNESS_VERSION: "1.0.0"
   LOG_LEVEL: "info"
   MAX_TURNS: "200"
   MAX_OUTPUT_TOKENS: "24576"
