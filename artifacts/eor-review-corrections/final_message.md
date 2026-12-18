@@ -1,0 +1,9 @@
+All three audit defects are fixed on disk and re-verified.
+
+**1. `revision_log.csv` completeness** — now 33 rows covering *every* sheet in each issue: BP‑2 16 rows (14 re‑issued + rows for added `S-202`, `M-503` stating `ADDED SHEET – NO REVISION ENTRY (NEW SHEET ISSUED WITH AMDT 0003)`) and BP‑3 17 rows (15 re‑issued + `A-402`, `M-502`). Exactly 14 rows carry `MARK=3`, so the revision‑mark charge (14 × 240 = 3,360 USD) and both ledgers are unchanged (BP‑2 55,147.15; BP‑3 46,558.27). `OVERFLOW_OPTION` is `2` on every BP‑2 row and `NONE` on every BP‑3 row.
+
+**2. `ROW_POSITION` back inside the schema domain** — spilled entries are now recorded as `8` (the top line of the block the schema permits) instead of `9`; observed values are `{3, 4, 8}` (and blank on the no‑entry rows). §3 of `design_basis.md` was rewritten to state that the spilled entry is logged at `ROW_POSITION 8` with `OVERFLOW_OPTION 2` on every BP‑2 row showing the set‑wide spill treatment above the eight‑row block; the cost comparison (3,120 USD replace‑oldest vs 1,760 USD spill on the two sheets with ≥3 drawing blocks) is restated.
+
+**3. Title‑block defect contradiction removed** — `BP-3.title_block_defects` now reports only re‑issued sheets: `A-501` (`CHK_EQUALS_DES`) and `M-101` (`SEAL_DISCIPLINE_MISMATCH`); `BP-2` reports `S-301` (`CHK_EQUALS_DRW`) and `E-501` (`SEAL_DISCIPLINE_MISMATCH`). §6 adds that BP‑2 `C-102` and BP‑3 `T-101` carry the same class of defect but are not re‑issued by this issue and are therefore outside the report — consistent with `sheet_index.csv` (`T-101` UNCHANGED) and `issue_plan.csv`.
+
+**Re-verification performed:** zip CRC clean, exactly 7 top‑level members (24,775 bytes); JSON block parses with all required keys; ledger sums recompute to the published rates; 0 verbatim 16‑word (and 0 at 12 words) runs against every shipped standard text; all authority citations still resolve to clauses the shipped documents contain.
