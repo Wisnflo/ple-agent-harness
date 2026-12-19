@@ -1,4 +1,4 @@
-"""PLE competition WebSocket server entrypoint for R32."""
+"""PLE competition WebSocket server entrypoint."""
 from __future__ import annotations
 
 import taskbridge

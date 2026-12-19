@@ -1,4 +1,4 @@
-"""Task-side file operations for R32; invoked via TaskBridge.exec."""
+"""Task-side file operations for PLE; invoked via TaskBridge.exec."""
 from __future__ import annotations
 
 import base64

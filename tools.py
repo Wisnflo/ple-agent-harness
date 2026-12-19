@@ -1,4 +1,4 @@
-"""Clean ACI toolset, direct MCP routing, and safe task-side execution for R32."""
+"""Clean ACI toolset, direct MCP routing, and safe task-side execution for PLE."""
 from __future__ import annotations
 
 import asyncio
@@ -47,7 +47,7 @@ class ToolBox:
         self.private = "/tmp/.harness/doc-" + uuid4().hex[:12]
         self.soft_bytes = int(os.getenv("A1_TOOL_OUTPUT_SOFT_BYTES", "16384"))
         self.vision_enabled = os.getenv("MODEL_VISION", "1") == "1"
-        self.direct_mcp_limit = int(os.getenv("R32_DIRECT_MCP_LIMIT", "25"))
+        self.direct_mcp_limit = int(os.getenv("PLE_DIRECT_MCP_LIMIT", "25"))
         self._doc_ready = False
         self._doc_lock: asyncio.Lock | None = None
         self.mcp_tools: list[dict[str, Any]] = []
@@ -80,7 +80,7 @@ class ToolBox:
                     if not surl:
                         continue
                     try:
-                        mc = MCPClient(self.session, surl, client="r32-harness")
+                        mc = MCPClient(self.session, surl, client="ple-harness")
                         await mc.initialize()
                         tools = await mc.list_tools()
                         self._mcp_clients[sname] = mc

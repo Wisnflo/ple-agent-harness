@@ -1,4 +1,4 @@
-"""Model-agnostic streaming OpenAI-compatible client for PLE R32.
+"""Model-agnostic streaming OpenAI-compatible client for PLE.
 
 Supports:
 - Gemini thought signatures (`extra_content`) preservation in streaming & non-streaming calls

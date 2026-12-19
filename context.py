@@ -1,4 +1,4 @@
-"""Two-stage context engineering for PLE R32.
+"""Two-stage context engineering for PLE.
 
 Architecture (Anthropic Effective Context Engineering + OpenHands LLMSummarizingCondenser + Codex):
 1. Vision LRU: keeps at most A1_VISION_MAX_IMAGES (default 8) inline images; retires oldest to placeholders.
@@ -164,8 +164,8 @@ class ContextManager:
         self.tail_tokens = int(os.getenv("A1_CHECKPOINT_TAIL_TOKENS", "20000"))
         self.max_compactions = int(os.getenv("A1_CHECKPOINT_MAX_COMPACTIONS", "20"))
         self.max_images = int(os.getenv("A1_VISION_MAX_IMAGES", "8"))
-        self.llm_compaction = os.getenv("R32_LLM_COMPACTION", "1") == "1"
-        self.keep_clear_groups = int(os.getenv("R32_TOOL_CLEAR_KEEP_GROUPS", "6"))
+        self.llm_compaction = os.getenv("PLE_LLM_COMPACTION", "1") == "1"
+        self.keep_clear_groups = int(os.getenv("PLE_TOOL_CLEAR_KEEP_GROUPS", "6"))
         self.clear_count = 0
         self.compaction_count = 0
         self.llm_compaction_count = 0

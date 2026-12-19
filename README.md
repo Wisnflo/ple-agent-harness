@@ -3,7 +3,7 @@
 Open-source autonomous physical engineering agent harness for **Physical-Engineering's Last Exam (PLE)**.
 
 ## Key Components
-- **Time-first agent loop (`harness.py`)**: Honors the 6-hour per-task timeout via `session.time_left()` with midpoint V1 deliverable scaffolding, wrap-up reservation, and serialized read-back verification.
+- **Time-first agent loop (`harness.py`)**: Honors the 6-hour per-task timeout via `session.time_left()` with midpoint initial deliverable scaffolding, wrap-up reservation, and serialized read-back verification.
 - **Static KV-cacheable ACI (`tools.py`, `document_tool.py`)**: Parallel read-only tool execution (`<= 4` concurrent), direct MCP tool exposure (`<= 25` tools), and bounded outputs.
 - **Two-stage context engineering (`context.py`)**: Batched tool-result clearing plus LLM-summarized compaction with deterministic fallback and vision LRU eviction.
 - **Deliverable integrity guard (`delivery.py`, `delivery_probe.py`)**: Archive-aware target extraction, ZIP member-regression snapshot/restore, and Excel formula/cached-value validation.

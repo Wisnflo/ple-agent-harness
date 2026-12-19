@@ -1,4 +1,4 @@
-"""Main R32 Frontier Synthesis Harness for PLE competition.
+"""Agent harness for the PLE competition.
 
 Combines:
 - Time-first loop (honors 6h official timeout via session.time_left(), high safety turn fuse)
@@ -25,7 +25,7 @@ from taskbridge import Cancelled
 from tools import ToolBox
 
 
-log = logging.getLogger("r32.harness")
+log = logging.getLogger("ple.harness")
 
 
 GENERATOR_SYSTEM_PROMPT = """You are an expert physical engineering agent solving a real-world engineering task inside a Linux workspace.
@@ -258,14 +258,14 @@ async def solve(
 
     max_turns = int(os.getenv("MAX_TURNS", "200"))
     reserve_wrapup_sec = float(os.getenv("RESERVE_WRAPUP_SEC", "120"))
-    parallel_limit = int(os.getenv("R32_PARALLEL_READ_LIMIT", "4"))
-    max_audit_rounds = int(os.getenv("R32_MAX_AUDIT_ROUNDS", "2"))
-    audit_max_turns = int(os.getenv("R32_AUDIT_MAX_TURNS", "16"))
-    audit_min_sec = float(os.getenv("R32_AUDIT_MIN_REMAINING_SEC", "300"))
-    stall_limit = int(os.getenv("R32_STALL_FAILURE_STREAK", "4"))
-    early_deliv_turn = max(25, int(max_turns * float(os.getenv("R32_EARLY_DELIVERY_TURN_FRAC", "0.45"))))
-    wrapup_reserve_turns = max(10, int(os.getenv("R32_WRAPUP_RESERVE_TURNS", "20")))
-    pack_lockout_turns = max(8, int(os.getenv("R32_PACK_LOCKOUT_TURNS", "22")))
+    parallel_limit = int(os.getenv("PLE_PARALLEL_READ_LIMIT", "4"))
+    max_audit_rounds = int(os.getenv("PLE_MAX_AUDIT_ROUNDS", "2"))
+    audit_max_turns = int(os.getenv("PLE_AUDIT_MAX_TURNS", "16"))
+    audit_min_sec = float(os.getenv("PLE_AUDIT_MIN_REMAINING_SEC", "300"))
+    stall_limit = int(os.getenv("PLE_STALL_FAILURE_STREAK", "4"))
+    early_deliv_turn = max(25, int(max_turns * float(os.getenv("PLE_EARLY_DELIVERY_TURN_FRAC", "0.45"))))
+    wrapup_reserve_turns = max(10, int(os.getenv("PLE_WRAPUP_RESERVE_TURNS", "20")))
+    pack_lockout_turns = max(8, int(os.getenv("PLE_PACK_LOCKOUT_TURNS", "22")))
 
     mdl = model or Model()
     toolbox = ToolBox(session, workdir)
@@ -596,11 +596,11 @@ async def solve(
         "mcp_mode": toolbox.mcp_mode,
         "retry_count": mdl.retry_count,
     }
-    setattr(session, "_r32_stats", stats)
+    setattr(session, "_harness_stats", stats)
     log_fn = getattr(session, "log", None)
     if callable(log_fn):
         try:
-            await log_fn("r32_stats: " + json.dumps(stats, ensure_ascii=False))
+            await log_fn("harness_stats: " + json.dumps(stats, ensure_ascii=False))
         except Exception:
             pass
     final_msg = last_assistant_text or f"Completed ({stop_reason}, turns={turns_used}, delivery={final_deliv.get('state')})"
