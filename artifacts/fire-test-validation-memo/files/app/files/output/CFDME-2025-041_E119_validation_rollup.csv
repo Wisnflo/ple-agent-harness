@@ -1,0 +1,41 @@
+# CFDME-2025-041 - E119 companion simulation validation worksheet
+"# Prepared 10/10/2025 by Gordon Selby, PE (AZ PE #48213) - supporting worksheet for CFDME-2025-041-VAL-001 rev 0"
+# Sources: Validation/E119_companion_sim_results.csv (geometry OAS-WUI-01_revC); Red Butte RBFMT-25-0918; Ironwood IWFPE-CERT-25-0374; CFDME-QA-VAL-002 rev 2
+quantity,value,unit,basis
+initial ambient temperature,21.0,degC,sim t=0 and Red Butte RBFMT-25-0918 Sec 3.4 (TC-A1/TC-A2). Used for both rise criteria.
+single-point criterion limit (rise above ambient),181,degC,ASTM E119 single-point limit; RBFMT-25-0918 Sec 1 and Sec 5.2
+"single-point limit, absolute surface temperature",202.0,degC,21.0 degC initial ambient + 181 degC rise
+"run crossing time, single-point criterion (unrounded)",130.94,min,linear interpolation of T_unexposed_max_C in E119_companion_sim_results.csv
+"run crossing time, single-point criterion (reported)",131,min,"S, governing prediction, nearest minute"
+average unexposed-face criterion limit (rise above ambient),139,degC,ASTM E119 nine-thermocouple mean limit; RBFMT-25-0918 Sec 1 and Sec 5.1
+"run crossing time, average criterion (unrounded)",176.10,min,linear interpolation of T_unexposed_avg_C
+"run crossing time, average criterion (reported)",176,min,later of the two criteria; does not govern
+governing criterion,single-point,(n/a),earlier of the two thermal-transmission criteria governs (RBFMT-25-0918 Sec 5.3)
+"certified test crossing time, single-point criterion",118,min,D; RBFMT-25-0918 Sec 5.2/5.3 at TC-6 over the tie course
+"certified test crossing time, average criterion",163,min,RBFMT-25-0918 Sec 5.1
+"separation between the two criteria, test",45,min,163 min - 118 min
+"separation between the two criteria, run",45,min,176 min - 131 min
+"nine-point mean rise at governance, test",96,degC,RBFMT-25-0918 Sec 5.2 (approximately 96 degC)
+"nine-point mean rise at governance, run",89.9,degC,"T_unexposed_avg_C at t = 131 min, less 21.0 degC ambient"
+"governing point above nine-point mean at governance, test",85,degC,181 degC rise - 96 degC rise
+"governing point above nine-point mean at governance, run",91.1,degC,181 degC rise - 89.9 degC rise
+S - simulation prediction,131,min,"companion run of record, geometry OAS-WUI-01_revC"
+D - certified experimental value,118,min,"Red Butte report RBFMT-25-0918 Sec 5.3, reaffirmed IWFPE-CERT-25-0374 Sec 2"
+"E - model error, E = S - D",+13,min,positive: run over-predicts endurance
+E as a percentage of D,+11.0,%,11.0 % of D
+u_num - numerical uncertainty (firm default),+/-4,min,Validation Procedure Sec 4 default; no companion-specific grid study exists
+u_inp - input uncertainty (firm default),+/-6,min,Validation Procedure Sec 4 default
+u_exp - experimental uncertainty (firm default),+/-5,min,Validation Procedure Sec 4 default
+"u_val - combined (RSS, unrounded)",+/-8.77,min,sqrt(4^2 + 6^2 + 5^2) = sqrt(77)
+u_val - combined (reported),+/-9,min,reported to whole minutes per Sec 4
+"acceptance criterion, |E| <= 10 % of D",11.8,min,0.10 x 118 min
+primary comparison,not met,(n/a),|E| = 13 min exceeds 11.8 min by 1.2 min
+uncertainty comparison,exceeded,(n/a),|E| = 13 min exceeds u_val = +/-9 min by 4 min; resolved model error
+largest prediction clearing the primary criterion,129.8,min,D + 0.10 x D; run exceeds it by 1.2 min
+largest prediction within u_val,127.0,min,D + u_val
+smallest prediction within u_val,109.0,min,D - u_val
+client-amended single-point endurance (not adopted),129,min,Rennert transmittal 10/09/2025 11:42 PDT; inadmissible as D under Validation Procedure Sec 6
+rollup if the client-amended figure were substantiated: E,+2,min,illustrative only
+... its criterion (10 % of 129 min),12.9,min,illustrative only
+"2-hour rating rung, endurance required",120,min,IWFPE-CERT-25-0374 Sec 3
+shortfall of D = 118 min against the 2-hour rung,2,min,basis of the 1-hour certification of record

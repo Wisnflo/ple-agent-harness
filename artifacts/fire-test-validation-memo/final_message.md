@@ -1,0 +1,1 @@
+Completed (model_error:HTTP 503: {"error":{"message":"litellm.ServiceUnavailableError: ServiceUnavailableError: OpenAIException - All workers for model 'deepseek-flash' are unavailable (unhealthy or circuit breaker open)\n\nLiteLLM: model group 'deepseek-flash' failed with, turns=32, delivery=UNKNOWN)

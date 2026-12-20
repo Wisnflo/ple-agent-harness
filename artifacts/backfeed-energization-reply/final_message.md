@@ -1,0 +1,17 @@
+Both deliverables are complete and verified.
+
+## What I found on the record (as at 07/14/2025)
+
+**The one thing standing in the way** is the *AHJ permit*, not the utility's engineering:
+
+- Kelloway Township permit **EP-25-0418** (issued 05/12/2025, holder Tamsworth Electrical Constructors #EC-11847) covers the whole customer side of the backfeed — four skids, the ac collection system, the 2,500 kVA step-up transformer and its 13.2 kV interconnection — and states flatly: **"No permitted work shall be energized before final approval."** A backfeed energizes permitted work. The inspection is only *booked* for 07/24/2025; no final approval is on file. (Wrenford's and Halston's permits confirm the pattern; Wrenford's final approval of 07/02/2025 shows what has to be produced.)
+- Everything else checks out: RTU end-to-end test accepted 07/02/2025; recloser settings/coordination study issued 06/16/2025; recloser site acceptance items 1–7 accepted in writing 07/07/2025; RM-0002 set 07/08/2025. I re-verified the **CEL-2025-Q2** check myself — NG-XT-225 (8) and NG-XT-125 (4) are in the *body* (Inverters tab, UL 1741-SB), so the witness-test waiver path isn't prejudiced (CEL-2025-Q3 lands 07/31/2025, after the date). Application is in the active queue at "ISA executed" and appears on no hold list.
+- Engineering reconciliation: 4 × (2×225 + 125) = **2,300 kW ac**, agreeing with the ISA; 415 A/skid, 1,804 A transformer secondary into a 2,000 A CSB-1 main, 109 A primary on the 150E-fused PSW-1; CSB-1 fault current **31.4 kA** is exactly the transformer-limited backfeed value (2,500 kVA, 5.75 % Z, 800 V), all equipment rated 65 kA, arc-flash labels applied 07/02/2025 — no fault-duty objection.
+- Two EE points a word-only reply would miss: the backfeed puts **AUX-1 → tracker controllers TC-1…TC-8** live unless the 30 A AUX-1 breaker is opened and tagged, and the **dc strings stay live at up to 1,500 V dc** by daylight throughout. I also flagged the **cold close onto T-1** (magnetizing inrush through the POI recloser 50/51) for DPE to confirm, since the settings sheet sits outside these records.
+
+## Deliverables
+
+1. **`/filesystem/Halbray_Backfeed_Reply.docx`** — 6-page letter on DER Program Office letterhead, dated 07/14/2025, from S. Rennick to Imogen Strathe. Plain answer up front ("we cannot confirm 07/29/2025"), then: what the ISA backfeed term allows; what stands in the way and what it rests on; what must be done and by whom (Tamsworth → inspection; Halbray → approval by 10:00 07/28, written isolation confirmation, lockout holder, 24-h contact; Distribution Operations → switching order; DPE → cold-close confirmation); what is already in place (table); what is *not* a condition of a backfeed (witness test, SOC live telemetry — PTO-stage only); the record relied on and what is held elsewhere; and a dated action table closing on 07/29/2025.
+2. **OpenProject work package #47** in *DER Program Backlog Review* (project 3): "Clear the Halbray Field Solar Site 3 pre-PTO backfeed" — Task, In progress, assigned to S. Rennick, 07/14→07/29/2025, listing the four items Halbray must settle and noting the two parallel utility-side steps.
+
+Checks performed: PDF render of every page to verify layout (tables fixed-width, header-repeat, no row splits), full text extraction for factual/key-element presence, and independent recomputation of all currents, fault level and weekday calendar.
